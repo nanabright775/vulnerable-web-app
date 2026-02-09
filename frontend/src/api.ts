@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // VULN: Hardcoded API URL
-const API_URL = 'http://localhost:4000/api';
+const API_URL = `http://${window.location.hostname}:4000/api`;
 
 const api = axios.create({
   baseURL: API_URL,
