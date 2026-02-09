@@ -24,6 +24,9 @@ app.use(express.urlencoded({ extended: true, limit: "50mb" }));
 // VULN: Static files served from uploads directory (path traversal possible)
 app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 
+// VULN: .git directory exposed - allows source code download via git-dumper
+app.use("/.git", express.static(path.join(__dirname, "../../.git"), { dotfiles: "allow" }));
+
 // VULN: Verbose error logging
 app.use((req, res, next) => {
   console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
